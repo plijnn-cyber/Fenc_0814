@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本親子旅遊全攻略：4.5歲 (110cm) 樂園設施大解鎖指南</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 360px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#FAF7F2] text-[#2D3748] font-sans antialiased selection:bg-rose-200">
+
+    <!-- Chosen Palette: Warm Soft Sakura & Cream Neutrals (Ivory #FAF7F2, Soft Rose #E06D53, Sage Green #688E68, Soft Slate #2D3748) -->
+    <!-- Application Structure Plan: Interactive dashboard updated for 110cm height milestone. Features: 1) Enhanced Height Tool set default to 110cm showing major ride unlocks (USJ Mario Kart, Disney Big Thunder, Legoland Dragon). 2) Destination Radar Chart comparing Tokyo, Osaka/Kansai, Okinawa, Nagoya. 3) Day-by-Day Itineraries with 110cm ride focuses. 4) Survival tips for 110cm thrill seekers. 5) Dynamic Packing checklist. -->
+    <!-- Visualization & Content Choices: Interactive Height Tool -> JS dynamic rendering; Chart.js Radar Chart -> Regional scores; Accordion Itinerary -> JS toggle. NO SVG/Mermaid used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Header Section -->
+    <header class="bg-white border-b border-amber-100/80 shadow-sm sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <span class="text-3xl">🇯🇵</span>
+                <div>
+                    <h1 class="text-xl font-bold text-gray-800 tracking-tight">日本親子旅遊全攻略</h1>
+                    <p class="text-xs text-rose-600 font-semibold">4.5 歲 (110cm 大解鎖版) 樂園與放電指南</p>
+                </div>
+            </div>
+            <nav class="hidden md:flex space-x-6 text-sm font-medium text-gray-600">
+                <a href="#height-tool" class="hover:text-rose-500 transition">110cm設施解鎖器</a>
+                <a href="#destination-compare" class="hover:text-rose-500 transition">地區評比分析</a>
+                <a href="#itinerary" class="hover:text-rose-500 transition">5天4夜行程規劃</a>
+                <a href="#parenting-tips" class="hover:text-rose-500 transition">神隊友生存貼士</a>
+                <a href="#checklist" class="hover:text-rose-500 transition">行前檢核表</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero / Golden Height Highlights -->
+    <section class="max-w-6xl mx-auto px-4 py-8">
+        <div class="bg-gradient-to-r from-rose-50 via-amber-50 to-orange-50 rounded-2xl p-6 md:p-8 border border-rose-100 shadow-sm mb-8">
+            <div class="max-w-3xl">
+                <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold mb-3">🎉 恭喜！達標 110cm 黃金門檻</span>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-gray-900 mb-3">110 公分！日本各大主題樂園設施大解鎖</h2>
+                <p class="text-gray-600 text-sm md:text-base leading-relaxed mb-6">
+                    孩子達到 <strong>110 公分</strong> 是樂園體驗的大躍進！不僅成功解鎖 <strong>大阪環球影城「瑪利歐賽車」</strong>，迪士尼各大經典雲霄飛車與名古屋樂高樂園 90% 以上設施都能暢玩，同時依然享有<strong>學齡前（未滿6歲）大眾運輸免費</strong>優惠！
+                </p>
+            </div>
+
+            <!-- Key Metrics Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <div class="bg-white p-4 rounded-xl border border-rose-100/60 shadow-xs text-center">
+                    <div class="text-2xl font-black text-rose-500 mb-1">0 元</div>
+                    <div class="text-xs text-gray-500">電車與市區公車</div>
+                    <div class="text-[10px] text-gray-400 mt-1">未滿6歲學齡前免費</div>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-emerald-100/60 shadow-xs text-center">
+                    <div class="text-2xl font-black text-emerald-600 mb-1">107 cm</div>
+                    <div class="text-xs text-gray-500">USJ 瑪利歐賽車解鎖</div>
+                    <div class="text-[10px] text-gray-400 mt-1">陪同即可體驗 AR 賽車</div>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-amber-100/60 shadow-xs text-center">
+                    <div class="text-2xl font-black text-amber-500 mb-1">102 cm</div>
+                    <div class="text-xs text-gray-500">迪士尼三大飛山解鎖</div>
+                    <div class="text-[10px] text-gray-400 mt-1">巨雷山/飛越太空山/翱翔</div>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-blue-100/60 shadow-xs text-center">
+                    <div class="text-2xl font-black text-blue-500 mb-1">90%+</div>
+                    <div class="text-xs text-gray-500">LEGOLAND 樂高樂園</div>
+                    <div class="text-[10px] text-gray-400 mt-1">110cm 可搭乘多數飛車</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 1: Height Requirement Checker Interactive Tool -->
+    <section id="height-tool" class="max-w-6xl mx-auto px-4 py-8">
+        <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
+            <div class="md:flex md:items-center md:justify-between mb-6">
+                <div>
+                    <h3 class="text-xl font-bold text-gray-900 flex items-center gap-2">
+                        <span>🎢</span> 樂園設施「身高解鎖模擬器」
+                    </h3>
+                    <p class="text-xs text-gray-500 mt-1">目前已預設為貴寶貝的 <strong class="text-rose-500">110 cm</strong>，微調拖桿可預覽其他身高門檻！</p>
+                </div>
+                <div class="mt-4 md:mt-0 flex items-center bg-emerald-50 px-4 py-2 rounded-xl border border-emerald-200">
+                    <label for="height-slider" class="text-xs font-bold text-emerald-800 mr-3">孩子當前身高：</label>
+                    <span id="height-value" class="text-2xl font-black text-emerald-600 mr-1">110</span>
+                    <span class="text-xs text-emerald-800 font-bold">cm</span>
+                </div>
+            </div>
+
+            <div class="mb-8 px-2">
+                <input id="height-slider" type="range" min="90" max="125" value="110" step="1" 
+                       class="w-full h-3 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                <div class="flex justify-between text-[11px] text-gray-400 mt-2">
+                    <span>90 cm</span>
+                    <span>102 cm (迪士尼)</span>
+                    <span class="font-bold text-emerald-600">107 cm (USJ瑪利歐)</span>
+                    <span class="font-bold text-rose-500">110 cm (當前身高)</span>
+                    <span>117 cm (印第安納瓊斯)</span>
+                    <span>122 cm (哈利波特)</span>
+                </div>
+            </div>
+
+            <!-- Dynamic Unlocked Facilities Grid -->
+            <div id="facility-results" class="grid md:grid-cols-3 gap-4">
+                <!-- Javascript will render ride cards here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: Destination Comparison with Chart.js -->
+    <section id="destination-compare" class="max-w-6xl mx-auto px-4 py-8">
+        <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
+            <div class="mb-6">
+                <h3 class="text-xl font-bold text-gray-900 flex items-center gap-2">
+                    <span>🗺️</span> 110cm 幼童最佳旅遊目的地評比
+                </h3>
+                <p class="text-xs text-gray-500 mt-1">110cm 讓大阪關西與名古屋的吸引力大幅提升！結合設施開放度、交通便利性與戶外放電綜合評估。</p>
+            </div>
+
+            <div class="grid md:grid-cols-12 gap-6 items-center">
+                <!-- Radar Chart Container -->
+                <div class="md:col-span-6 flex flex-col items-center">
+                    <div class="chart-container">
+                        <canvas id="regionChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Region Cards Selector -->
+                <div class="md:col-span-6 space-y-3">
+                    <div class="p-4 rounded-xl border border-sky-200 bg-sky-50/50 hover:bg-sky-50 transition cursor-pointer" onclick="filterItinerary('kansai')">
+                        <div class="flex justify-between items-center mb-1">
+                            <h4 class="font-bold text-sky-900">大阪與關西 ★★★★★ (強烈推薦)</h4>
+                            <span class="text-xs bg-sky-200 text-sky-800 px-2 py-0.5 rounded">瑪利歐賽車解鎖</span>
+                        </div>
+                        <p class="text-xs text-gray-600">成功解鎖 USJ 瑪利歐賽車與小黃人乘車遊，搭配 Kids Plaza 與京都鐵道博物館。</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl border border-rose-200 bg-rose-50/50 hover:bg-rose-50 transition cursor-pointer" onclick="filterItinerary('tokyo')">
+                        <div class="flex justify-between items-center mb-1">
+                            <h4 class="font-bold text-rose-900">東京及近郊 ★★★★★</h4>
+                            <span class="text-xs bg-rose-200 text-rose-800 px-2 py-0.5 rounded">迪士尼全解鎖</span>
+                        </div>
+                        <p class="text-xs text-gray-600">迪士尼陸地與海洋熱門飛山全解鎖，橫濱纜車、麵包超人館與 teamLab 光影。</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/50 hover:bg-emerald-50 transition cursor-pointer" onclick="filterItinerary('okinawa')">
+                        <div class="flex justify-between items-center mb-1">
+                            <h4 class="font-bold text-emerald-900">沖繩自駕 ★★★★☆</h4>
+                            <span class="text-xs bg-emerald-200 text-emerald-800 px-2 py-0.5 rounded">自然與大滑梯</span>
+                        </div>
+                        <p class="text-xs text-gray-600">飛行短、自駕彈性，美麗海水族館、DINO恐龍公園與超長滾輪溜滑梯。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: Dynamic Interactive Itineraries -->
+    <section id="itinerary" class="max-w-6xl mx-auto px-4 py-8">
+        <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-4">
+                <div>
+                    <h3 class="text-xl font-bold text-gray-900 flex items-center gap-2">
+                        <span>🗓️</span> 110cm 專屬行程規劃 (5天4夜)
+                    </h3>
+                    <p class="text-xs text-gray-500 mt-1">點擊下方切換地區，探索專為 110cm 幼童設計的樂園與放電示範路線。</p>
+                </div>
+                <!-- Region Switcher Tabs -->
+                <div class="flex bg-gray-100 p-1 rounded-xl text-xs font-bold">
+                    <button id="tab-kansai" onclick="switchItinerary('kansai')" class="px-3 py-2 rounded-lg bg-white text-rose-600 shadow-xs transition">
+                        大阪 USJ 任天堂篇
+                    </button>
+                    <button id="tab-tokyo" onclick="switchItinerary('tokyo')" class="px-3 py-2 rounded-lg text-gray-600 hover:text-rose-600 transition">
+                        東京迪士尼全樂園篇
+                    </button>
+                </div>
+            </div>
+
+            <!-- Intro Paragraph for Itinerary Section -->
+            <div id="itinerary-intro" class="p-4 rounded-xl bg-amber-50/80 border border-amber-200/60 mb-6 text-xs text-amber-900 leading-relaxed">
+                <!-- Injected via JS -->
+            </div>
+
+            <!-- Day-by-Day Timeline Accordion Cards -->
+            <div id="itinerary-timeline" class="space-y-4">
+                <!-- Timeline items injected dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: Parenting Survival Guide Tips -->
+    <section id="parenting-tips" class="max-w-6xl mx-auto px-4 py-8">
+        <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
+            <div class="mb-6">
+                <h3 class="text-xl font-bold text-gray-900 flex items-center gap-2">
+                    <span>💡</span> 110cm 幼童樂園與育兒神隊友貼士
+                </h3>
+                <p class="text-xs text-gray-500 mt-1">針對樂園身高測量手環、熱門設施排隊心法與餐飲住宿的實用建議。</p>
+            </div>
+
+            <!-- Tip Category Buttons -->
+            <div class="grid grid-cols-3 gap-2 mb-6">
+                <button id="tip-btn-park" onclick="showTipCategory('park')" class="py-2 px-3 text-xs md:text-sm font-bold rounded-xl border border-rose-200 bg-rose-50 text-rose-700 transition">
+                    🎡 樂園身高與測量貼士
+                </button>
+                <button id="tip-btn-dining" onclick="showTipCategory('dining')" class="py-2 px-3 text-xs md:text-sm font-bold rounded-xl border border-gray-200 bg-gray-50 text-gray-600 hover:bg-rose-50 transition">
+                    🍜 餐廳與用餐心法
+                </button>
+                <button id="tip-btn-hotel" onclick="showTipCategory('hotel')" class="py-2 px-3 text-xs md:text-sm font-bold rounded-xl border border-gray-200 bg-gray-50 text-gray-600 hover:bg-rose-50 transition">
+                    🏨 飯店選擇與免費添寢
+                </button>
+            </div>
+
+            <!-- Dynamic Tip Content Area -->
+            <div id="tip-content" class="bg-amber-50/40 rounded-xl p-5 border border-amber-100">
+                <!-- Javascript will populate tip detail cards -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: Interactive Packing & Preparation Checklist -->
+    <section id="checklist" class="max-w-6xl mx-auto px-4 py-8 mb-12">
+        <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
+            <div class="flex justify-between items-center mb-6">
+                <div>
+                    <h3 class="text-xl font-bold text-gray-900 flex items-center gap-2">
+                        <span>🎒</span> 110cm 出國行前物品動態檢核表
+                    </h3>
+                    <p class="text-xs text-gray-500 mt-1">點擊勾選打包進度，確保樂園必備品無一遺漏！</p>
+                </div>
+                <div class="text-right">
+                    <span id="check-progress-text" class="text-lg font-black text-rose-500">0 / 8</span>
+                    <div class="w-24 bg-gray-200 rounded-full h-2 mt-1">
+                        <div id="check-progress-bar" class="bg-rose-500 h-2 rounded-full w-0 transition-all duration-300"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-3" id="checklist-items">
+                <!-- Checkboxes injected dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 py-6 text-center text-xs text-gray-400">
+        <p>🇯🇵 日本親子旅遊全攻略（4.5歲 110cm 設施解鎖版） · 專為學齡前家庭設計之互動式導覽APP</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- 1. DATA STORAGE ---
+
+        // Height Requirement Data for Theme Parks (Updated for 110cm unlocks)
+        const facilityData = [
+            { name: "USJ 瑪利歐賽車：庫巴的挑戰書", minHeight: 107, park: "大阪 USJ", desc: "🎉 110cm 完美解鎖！戴上 AR 眼鏡體驗互動賽車（需家長陪同）。", icon: "🍄", safe: true },
+            { name: "USJ 小黃人乘車遊 (Minion)", minHeight: 102, park: "大阪 USJ", desc: "🎉 完美解鎖！沉浸式 3D 乘車體驗。", icon: "🍌", safe: true },
+            { name: "東京迪士尼 - 巨雷山 / 飛越太空山", minHeight: 102, park: "東京迪士尼", desc: "🎉 完美解鎖！經典雲霄飛車體驗。", icon: "🎢", safe: true },
+            { name: "東京迪士尼 - 翱翔：夢幻奇航", minHeight: 102, park: "迪士尼海洋", desc: "🎉 完美解鎖！4D 飛行體驗，感官震撼！", icon: "🦅", safe: true },
+            { name: "名古屋 LEGOLAND - 樂高飛龍雲霄飛車", minHeight: 105, park: "名古屋樂高", desc: "🎉 完美解鎖！105cm (家長陪同) 即可挑戰兒童雲霄飛車。", icon: "🐉", safe: true },
+            { name: "東京迪士尼 - 印第安納瓊斯 / 憤怒雙神", minHeight: 117, park: "迪士尼海洋", desc: "需滿 117cm，目前尚差 7cm，留待下次挑戰！", icon: "🗿", safe: false },
+            { name: "USJ 哈利波特禁忌之旅", minHeight: 122, park: "大阪 USJ", desc: "需滿 122cm，尚差 12cm，建議先玩鷹馬的飛行 (92cm)。", icon: "🧹", safe: false }
+        ];
+
+        // Itinerary Data
+        const itineraries = {
+            kansai: {
+                title: "大阪 USJ 瑪利歐解鎖 + 兒童樂園 5 天 4 夜",
+                intro: "【大阪關西路線特色】：專為 110cm 孩子設計！重點攻克 USJ 環球影城「超級任天堂世界瑪利歐賽車 (107cm)」，搭配 Kids Plaza 室內城堡滑梯與京都鐵道博物館。",
+                days: [
+                    {
+                        day: 1,
+                        title: "抵達關西機場 ➔ 入住難波/梅田 ➔ 道頓堀 / 臨空城 Outlet",
+                        highlight: "抵達後先至飯店辦理入住，晚上在道頓堀吃章魚燒、與跑跑人拍照，輕鬆熟悉大阪氛圍。",
+                        kidTip: "關西機場至難波可搭乘南海電鐵 Rapi:t 特急，車廂寬敞方便推車放行李。",
+                        lunch: "關西機場 / 道頓堀一蘭拉麵或美津濃大阪燒"
+                    },
+                    {
+                        day: 2,
+                        title: "大阪環球影城 (USJ) 全天：超級任天堂世界 + 環球奇境",
+                        highlight: "110cm 成功解鎖「瑪利歐賽車：庫巴的挑戰書 (107cm)」！下午至環球奇境體驗飛天史努比與 Hello Kitty 旋轉木馬。",
+                        kidTip: "建議提前購買 Fast Pass 或入場抽整理券，於設施入口處先領取「身高認證手環」。",
+                        lunch: "任天堂世界奇諾比奧咖啡店 (Kinopio's Cafe)"
+                    },
+                    {
+                        day: 3,
+                        title: "Kids Plaza Osaka (大阪兒童樂園) ➔ 扇町公園大滑梯",
+                        highlight: "日本首屈一指的室內兒童博物館！巨大奧地利城堡滑梯、角色扮演與科學體驗，戶外扇町公園放電。",
+                        kidTip: "全室內雨天無阻，館內有休息區可自備便當或飯糰用餐。",
+                        lunch: "梅田地下街家庭餐廳或便當"
+                    },
+                    {
+                        day: 4,
+                        title: "京都一日遊：京都鐵道博物館 ➔ 梅小路公園 ➔ 京都水族館",
+                        highlight: "火車迷聖地！搭乘真實蒸氣火車 (SL Steam)，梅小路公園廣大草坪放電，順遊水族館看企鵝。",
+                        kidTip: "從大阪搭乘 JR 約 30 分鐘即達京都，鐵道博物館無障礙設施極佳。",
+                        lunch: "鐵道博物館內食堂 (便當有新幹線造型)"
+                    },
+                    {
+                        day: 5,
+                        title: "阿倍野 HARUKAS 展望台 ➔ 採買伴手禮 ➔ 搭機返家",
+                        highlight: "登上阿倍野 300 俯瞰大阪全景，於近鐵百貨買齊藥妝與玩具，搭乘特急前往機場。",
+                        kidTip: "阿倍野設有完善的育嬰室與親子廁所，最後採買非常輕鬆。",
+                        lunch: "阿倍野近鐵百貨美食街"
+                    }
+                ]
+            },
+            tokyo: {
+                title: "東京迪士尼解鎖 + 卡通樂園 5 天 4 夜",
+                intro: "【東京路線特色】：110cm 成功突破迪士尼陸地與海洋的 102cm 飛山門檻（巨雷山/飛越太空山/翱翔），結合橫濱纜車與 teamLab 沉浸體驗。",
+                days: [
+                    {
+                        day: 1,
+                        title: "抵達東京 ➔ 入住飯店 ➔ 墨田水族館（晴空塔）",
+                        highlight: "第一天不排太累行程，水族館看企鵝與水母，完畢後在晴空塔採買 Tomica/寶可夢周邊。",
+                        kidTip: "晴空塔內親子設施完備，第一天順便讓孩子熟悉日本大眾運輸。",
+                        lunch: "晴空塔美食街 / 利久牛舌或親子拉麵"
+                    },
+                    {
+                        day: 2,
+                        title: "東京迪士尼樂園 (Disneyland) 全天放電",
+                        highlight: "110cm 解鎖巨雷山與飛越太空山！預約美女與野獸、小熊維尼，下午看大遊行。",
+                        kidTip: "孩子挑戰完雲霄飛車後給予鼓勵貼紙，下午安排推車休息時間。",
+                        lunch: "樂園內紅心女王宴會廳"
+                    },
+                    {
+                        day: 3,
+                        title: "東京迪士尼海洋 (DisneySea) 或 teamLab 沉浸式體驗",
+                        highlight: "解鎖迪士尼海洋「翱翔：夢幻奇航 (102cm)」與「海底兩萬哩」，感受極致視覺震撼。",
+                        kidTip: "翱翔設施極熱門，建議入園第一時間購買 DPA (迪士尼尊享卡)。",
+                        lunch: "迪士尼海洋水平線灣餐廳"
+                    },
+                    {
+                        day: 4,
+                        title: "橫濱一日遊：麵包超人博物館 ➔ 橫濱空中纜車 (AIR CABIN)",
+                        highlight: "搭乘空中纜車俯瞰港灣，麵包超人館買限定造型麵包與體驗唱跳活動。",
+                        kidTip: "纜車空間寬敞可直接推車進入，對 4.5 歲孩子是非常震撼的體驗。",
+                        lunch: "橫濱地標塔港灣餐廳 / 麵包超人造型餐"
+                    },
+                    {
+                        day: 5,
+                        title: "東京車站（一番街動漫採買）➔ 前往機場返家",
+                        highlight: "採買皮卡丘、吉卜力、Tomica 小汽車周邊，輕鬆搭乘成田/羽田特急前往機場。",
+                        kidTip: "東京車站行李寄物櫃多，建議提早辦理手續輕鬆逛街。",
+                        lunch: "東京車站拉麵街"
+                    }
+                ]
+            }
+        };
+
+        // Tips Data Categorized
+        const tipsData = {
+            park: [
+                { title: "領取「身高測量手環」省排隊時間", desc: "入園後先帶孩子去需要量身高的設施（如 USJ 瑪利歐賽車或迪士尼巨雷山），工作人員量完 110cm 後會給紙質手環，之後玩其他設施出示手環即可快速通關測量！" },
+                { title: "110cm 雲霄飛車心理建設", desc: "110cm 解鎖許多速度較快的設施（如巨雷山、樂高飛龍），初次挑戰前可先在 YouTube 讓孩子看遊玩影片，避免現場因驚嚇產生抗拒。" },
+                { title: "善用「家長輪替服務 (Child Switch)」", desc: "若孩子仍有不敢玩的設施（如 117cm 以上設施），爸媽可向工作人員申請 Child Switch，一人陪孩子，另一人玩完後直接換手，免重新排隊！" }
+            ],
+            dining: [
+                { title: "避開樂園/餐廳用餐尖峰", desc: "熱門樂園餐廳建議上午 11:00 前或下午 14:30 後用餐，免去長時間排隊導致孩子吵鬧。" },
+                { title: "家庭餐廳 (Gusto / 薩莉亞 / Royal Host)", desc: "首選連鎖家庭餐廳，菜單標示清楚、座位寬敞、有兒童專屬扭蛋或畫紙，極度友善。" },
+                { title: "隨身自備便攜剪刀與保溫水壺", desc: "雖然 4.5 歲吃飯能力大增，但自備剪刀處理拉麵或燒肉仍可提升效率；日本餐廳多提供冰水，保溫壺可自備溫水。" }
+            ],
+            hotel: [
+                { title: "床型首選：Hollywood Twin 併床或和室", desc: "4.5 歲孩子睡覺翻滾範圍大，選擇兩張單人床併床 (Hollywood Twin) 靠牆，或榻榻米和室房型最安全。" },
+                { title: "善用「添寢 (Bed-sharing)」免費規定", desc: "多數連鎖飯店（如 Dormy Inn, Vessel Inn, Richmond）允許未滿 6 歲兒童不加床免費入住，訂房請註明「添寢」。" },
+                { title: "提前備註預約床圍 (Bed Guard)", desc: "若入住雙人床型，建議訂房後發 Mail 備註需要床圍，飯店會免費安排安裝。" }
+            ]
+        };
+
+        // Packing Checklist Data
+        const checklistItems = [
+            "護照 (確認效期 6 個月以上)",
+            "輕便折疊推車 (110cm孩子逛樂園一日約需走1.5萬步，推車仍為放電必備)",
+            "兒童隨身應急藥品 (退燒/止瀉/蚊蟲藥/ OK繃)",
+            "走失貼紙/手環 (寫上家長英文姓名與國碼電話 +886...)",
+            "輕便雨衣/水壺背帶 (樂園設施備用)",
+            "薄外套/防曬衣 (應對電車與樂園強烈冷氣)",
+            "便攜兒童食物剪刀 & 水壺",
+            "備用衣物 2 套 (樂園玩水/弄髒備用)"
+        ];
+
+        // --- 2. RENDER FUNCTIONS & INTERACTION LOGIC ---
+
+        function renderHeightTool(currentHeight) {
+            const container = document.getElementById('facility-results');
+            container.innerHTML = '';
+
+            facilityData.forEach(item => {
+                const isUnlocked = currentHeight >= item.minHeight;
+                const card = document.createElement('div');
+                card.className = `p-4 rounded-xl border transition-all ${
+                    isUnlocked 
+                    ? 'border-emerald-200 bg-emerald-50/40 hover:bg-emerald-50' 
+                    : 'border-rose-200 bg-rose-50/20 opacity-70'
+                }`;
+
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-2xl">${item.icon}</span>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                            isUnlocked 
+                            ? 'bg-emerald-100 text-emerald-800' 
+                            : 'bg-rose-100 text-rose-800'
+                        }">
+                            ${isUnlocked ? '✓ 成功解鎖/可搭乘' : `還差 ${item.minHeight - currentHeight} cm`}
+                        </span>
+                    </div>
+                    <h4 class="font-bold text-sm text-gray-800 mb-1">${item.name}</h4>
+                    <p class="text-xs text-gray-500">${item.desc}</p>
+                    <div class="mt-2 text-[10px] text-gray-400 font-semibold">門檻：${item.minHeight === 0 ? '無身高限制' : item.minHeight + ' cm'}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        document.getElementById('height-slider').addEventListener('input', (e) => {
+            const height = parseInt(e.target.value);
+            document.getElementById('height-value').innerText = height;
+            renderHeightTool(height);
+        });
+
+        let currentRegion = 'kansai';
+        function switchItinerary(region) {
+            currentRegion = region;
+            const data = itineraries[region];
+
+            const btnKansai = document.getElementById('tab-kansai');
+            const btnTokyo = document.getElementById('tab-tokyo');
+
+            if (region === 'kansai') {
+                btnKansai.className = "px-3 py-2 rounded-lg bg-white text-rose-600 shadow-xs transition";
+                btnTokyo.className = "px-3 py-2 rounded-lg text-gray-600 hover:text-rose-600 transition";
+            } else {
+                btnTokyo.className = "px-3 py-2 rounded-lg bg-white text-rose-600 shadow-xs transition";
+                btnKansai.className = "px-3 py-2 rounded-lg text-gray-600 hover:text-rose-600 transition";
+            }
+
+            document.getElementById('itinerary-intro').innerHTML = `
+                <strong>${data.title}</strong><br>${data.intro}
+            `;
+
+            const timelineContainer = document.getElementById('itinerary-timeline');
+            timelineContainer.innerHTML = '';
+
+            data.days.forEach(dayItem => {
+                const dayCard = document.createElement('div');
+                dayCard.className = "border border-gray-200 rounded-xl overflow-hidden hover:border-rose-200 transition";
+                dayCard.innerHTML = `
+                    <div class="bg-amber-50/50 p-4 font-bold text-sm md:text-base text-gray-800 flex justify-between items-center cursor-pointer" 
+                         onclick="toggleDayAccordion('day-content-${dayItem.day}')">
+                        <span class="flex items-center gap-2">
+                            <span class="bg-rose-500 text-white text-xs px-2 py-1 rounded-md">Day ${dayItem.day}</span>
+                            ${dayItem.title}
+                        </span>
+                        <span class="text-xs text-rose-500 font-normal">點擊展開 ▸</span>
+                    </div>
+                    <div id="day-content-${dayItem.day}" class="p-4 bg-white border-t border-gray-100 text-xs md:text-sm space-y-3">
+                        <p class="text-gray-700"><strong>🎯 當日亮點：</strong>${dayItem.highlight}</p>
+                        <div class="bg-rose-50/60 p-3 rounded-lg border border-rose-100 text-rose-900">
+                            <strong>👶 110cm 育兒貼士：</strong>${dayItem.kidTip}
+                        </div>
+                        <p class="text-gray-500"><strong>🍱 推薦用餐方案：</strong>${dayItem.lunch}</p>
+                    </div>
+                `;
+                timelineContainer.appendChild(dayCard);
+            });
+        }
+
+        function toggleDayAccordion(id) {
+            const el = document.getElementById(id);
+            if (el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+            } else {
+                el.classList.add('hidden');
+            }
+        }
+
+        function filterItinerary(regionKey) {
+            if (regionKey === 'okinawa') {
+                alert('沖繩路線：建議主攻美麗海水族館、DINO恐龍公園、中城公園滾輪溜滑梯與瀨長島看飛機！全程自駕極度輕鬆。');
+                return;
+            }
+            switchItinerary(regionKey);
+            document.getElementById('itinerary').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showTipCategory(category) {
+            const categories = ['park', 'dining', 'hotel'];
+            categories.forEach(cat => {
+                const btn = document.getElementById(`tip-btn-${cat}`);
+                if (cat === category) {
+                    btn.className = "py-2 px-3 text-xs md:text-sm font-bold rounded-xl border border-rose-200 bg-rose-50 text-rose-700 transition";
+                } else {
+                    btn.className = "py-2 px-3 text-xs md:text-sm font-bold rounded-xl border border-gray-200 bg-gray-50 text-gray-600 hover:bg-rose-50 transition";
+                }
+            });
+
+            const tipContainer = document.getElementById('tip-content');
+            tipContainer.innerHTML = '';
+
+            tipsData[category].forEach(item => {
+                const card = document.createElement('div');
+                card.className = "mb-3 last:mb-0 bg-white p-4 rounded-xl border border-amber-100 shadow-xs";
+                card.innerHTML = `
+                    <h4 class="font-bold text-sm text-gray-800 mb-1 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-rose-500 inline-block"></span>
+                        ${item.title}
+                    </h4>
+                    <p class="text-xs text-gray-600 leading-relaxed pl-4">${item.desc}</p>
+                `;
+                tipContainer.appendChild(card);
+            });
+        }
+
+        function renderChecklist() {
+            const container = document.getElementById('checklist-items');
+            container.innerHTML = '';
+
+            checklistItems.forEach((item, index) => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = "flex items-center space-x-3 p-3 bg-gray-50 rounded-xl border border-gray-100 hover:bg-rose-50/30 transition cursor-pointer";
+                itemDiv.onclick = () => toggleCheck(index);
+
+                itemDiv.innerHTML = `
+                    <input type="checkbox" id="check-${index}" class="w-4 h-4 text-rose-500 rounded focus:ring-rose-400 accent-rose-500 cursor-pointer">
+                    <label for="check-${index}" class="text-xs md:text-sm font-medium text-gray-700 cursor-pointer select-none">${item}</label>
+                `;
+                container.appendChild(itemDiv);
+            });
+        }
+
+        function toggleCheck(index) {
+            const checkbox = document.getElementById(`check-${index}`);
+            checkbox.checked = !checkbox.checked;
+            updateCheckProgress();
+        }
+
+        function updateCheckProgress() {
+            const checkboxes = document.querySelectorAll('#checklist-items input[type="checkbox"]');
+            let count = 0;
+            checkboxes.forEach(cb => {
+                if (cb.checked) count++;
+            });
+
+            document.getElementById('check-progress-text').innerText = `${count} / ${checklistItems.length}`;
+            const percentage = (count / checklistItems.length) * 100;
+            document.getElementById('check-progress-bar').style.width = `${percentage}%`;
+        }
+
+        // --- 3. CHART.JS RADAR CHART INITIALIZATION ---
+        function initRadarChart() {
+            const ctx = document.getElementById('regionChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['樂園解鎖度', '交通便利度', '戶外放電度', '飯店友善度', '雨天備案'],
+                    datasets: [
+                        {
+                            label: '大阪關西 (USJ瑪利歐解鎖)',
+                            data: [5, 4, 4, 4, 5],
+                            backgroundColor: 'rgba(74, 124, 149, 0.25)',
+                            borderColor: 'rgba(74, 124, 149, 1)',
+                            borderWidth: 2,
+                            pointBackgroundColor: 'rgba(74, 124, 149, 1)'
+                        },
+                        {
+                            label: '東京及近郊 (迪士尼解鎖)',
+                            data: [5, 5, 4, 4, 5],
+                            backgroundColor: 'rgba(224, 109, 83, 0.25)',
+                            borderColor: 'rgba(224, 109, 83, 1)',
+                            borderWidth: 2,
+                            pointBackgroundColor: 'rgba(224, 109, 83, 1)'
+                        },
+                        {
+                            label: '沖繩自駕 (自然公園)',
+                            data: [3, 3, 5, 5, 3],
+                            backgroundColor: 'rgba(104, 142, 104, 0.25)',
+                            borderColor: 'rgba(104, 142, 104, 1)',
+                            borderWidth: 2,
+                            pointBackgroundColor: 'rgba(104, 142, 104, 1)'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            min: 0,
+                            max: 5,
+                            ticks: { display: false, stepSize: 1 },
+                            grid: { color: '#E2E8F0' },
+                            pointLabels: {
+                                font: { size: 11, weight: 'bold' },
+                                color: '#4A5568'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { boxWidth: 12, font: { size: 11 } }
+                        }
+                    }
+                }
+            });
+        }
+
+        // --- 4. INIT ON DOM LOADED ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderHeightTool(110);
+            initRadarChart();
+            switchItinerary('kansai');
+            showTipCategory('park');
+            renderChecklist();
+        });
+    </script>
+</body>
+</html>
